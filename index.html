@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0b0d">
+  <title>Jahid Personal Space</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-mark">J<span>•</span></div>
+    <div>
+      <div class="eyebrow">PERSONAL DIGITAL LIBRARY</div>
+      <h1>Jahid <em>Personal Space</em></h1>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <p class="eyebrow gold">YOUR PRIVATE COLLECTION</p>
+        <h2>সব প্রয়োজনীয় ফাইল,<br><em>এক জায়গায়।</em></h2>
+        <p class="sub">ছবি, PDF ও প্রয়োজনীয় ডকুমেন্ট সাজিয়ে রাখুন নিজের ডিজিটাল লাইব্রেরিতে।</p>
+      </div>
+      <div class="hero-icon">✦</div>
+    </section>
+
+    <section class="toolbar">
+      <input id="search" type="search" placeholder="ফাইল খুঁজুন..." aria-label="ফাইল খুঁজুন">
+      <button id="addFolder" class="btn secondary">＋ নতুন ফোল্ডার</button>
+      <label class="btn primary upload-label">↑ ফাইল আপলোড
+        <input id="fileInput" type="file" multiple hidden>
+      </label>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span id="fileCount">0</span><small>মোট ফাইল</small></div>
+      <div class="stat"><span id="folderCount">0</span><small>ফোল্ডার</small></div>
+      <div class="stat"><span id="storageUsed">0 KB</span><small>ব্যবহৃত জায়গা</small></div>
+    </section>
+
+    <section class="section-head">
+      <div><p class="eyebrow gold">COLLECTIONS</p><h3>আমার ফোল্ডার</h3></div>
+      <span class="hint">ফোল্ডার নির্বাচন করে ফাইল দেখুন</span>
+    </section>
+    <div id="folders" class="folder-grid"></div>
+
+    <section class="section-head file-head">
+      <div><p class="eyebrow gold">YOUR FILES</p><h3 id="currentTitle">সব ফাইল</h3></div>
+      <span id="fileHint" class="hint">এই ব্রাউজারে সংরক্ষিত</span>
+    </section>
+    <div id="files" class="file-list"></div>
+
+    <footer>
+      <span>JAHID PERSONAL SPACE</span>
+      <span>BLACK • GOLD • SIMPLE</span>
+    </footer>
+  </main>
+
+  <dialog id="folderDialog">
+    <form method="dialog" id="folderForm">
+      <p class="eyebrow gold">NEW COLLECTION</p>
+      <h3>নতুন ফোল্ডার তৈরি করুন</h3>
+      <input id="folderName" type="text" maxlength="40" placeholder="যেমন: ব্যক্তিগত ডকুমেন্ট" required>
+      <div class="dialog-actions">
+        <button class="btn secondary" value="cancel">বাতিল</button>
+        <button id="saveFolder" class="btn primary" value="default">তৈরি করুন</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
